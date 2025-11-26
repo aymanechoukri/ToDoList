@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-8 px-4"
+  >
+    <div class="max-w-2xl mx-auto">
+      <!-- Header -->
+      <header class="text-center mb-8">
+        <h1 class="text-5xl font-bold text-gray-800 mb-2">📝 To-Do List</h1>
+        <p class="text-gray-600">Organize your daily tasks with ease</p>
+      </header>
+
+      <!-- Add Task Form -->
+      <div
+        class="bg-white rounded-2xl shadow-xl p-6 mb-6 border-2 border-purple-100"
+      >
+        <div class="flex gap-3">
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="Add a new task..."
+            class="flex-1 border-2 border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all"
+          />
+          <button
+            id="addBtn"
+            class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-purple-600 hover:to-pink-600 transition-all shadow-lg hover:shadow-xl"
+          >
+            ➕ Add
+          </button>
+        </div>
+
+        <!-- Statistics -->
+        <div class="flex gap-4 mt-4 text-sm">
+          <span class="text-gray-600">
+            Total:
+            <span id="totalCount" class="font-bold text-purple-600">0</span>
+          </span>
+          <span class="text-gray-600">
+            Active:
+            <span id="activeCount" class="font-bold text-blue-600">0</span>
+          </span>
+          <span class="text-gray-600">
+            Completed:
+            <span id="completedCount" class="font-bold text-green-600">0</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Show/Hide Button -->
+      <div class="flex justify-center mb-4">
+        <button
+          id="toggleBtn"
+          class="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-8 py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-purple-600 transition-all shadow-lg hover:shadow-xl"
+        >
+          📋 Show List
+        </button>
+      </div>
+
+      <!-- Task List Container -->
+      <div id="listContainer" class="hidden">
+        <div
+          class="bg-white rounded-2xl shadow-xl p-6 border-2 border-purple-100"
+        >
+          <!-- Filter Buttons -->
+          <div class="flex gap-2 mb-4 flex-wrap">
+            <button
+              data-filter="all"
+              class="filter-btn px-4 py-2 rounded-lg font-medium transition-all bg-purple-500 text-white shadow-md"
+            >
+              All (<span class="filter-count-all">0</span>)
+            </button>
+            <button
+              data-filter="active"
+              class="filter-btn px-4 py-2 rounded-lg font-medium transition-all bg-gray-100 text-gray-600 hover:bg-gray-200"
+            >
+              Active (<span class="filter-count-active">0</span>)
+            </button>
+            <button
+              data-filter="completed"
+              class="filter-btn px-4 py-2 rounded-lg font-medium transition-all bg-gray-100 text-gray-600 hover:bg-gray-200"
+            >
+              Completed (<span class="filter-count-completed">0</span>)
+            </button>
+            <button
+              id="clearCompletedBtn"
+              class="px-4 py-2 rounded-lg font-medium bg-red-100 text-red-600 hover:bg-red-200 transition-all ml-auto hidden"
+            >
+              Clear Completed
+            </button>
+          </div>
+
+          <!-- Empty State -->
+          <div id="emptyState" class="text-center py-12 text-gray-400">
+            <p class="text-xl mb-2">📭</p>
+            <p id="emptyMessage">
+              No tasks yet. Add a new task to get started!
+            </p>
+          </div>
+
+          <!-- Task List -->
+          <ul id="taskList" class="space-y-3 hidden"></ul>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="text-center mt-8 text-gray-500 text-sm">
+        <p>Click on a task to mark it as completed ✓</p>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
