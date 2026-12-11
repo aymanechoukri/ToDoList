@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Tags, Pencil, Trash2, Plus, Sun, Moon } from 'lucide-react'
 export function CategoriesPage({categories,tasks,onChange,onMoveTasks,notify}) {
   const [name,setName]=useState(''),[editing,setEditing]=useState(null)
   const save=e=>{e.preventDefault();const value=name.trim();if(!value)return;if(categories.some(c=>c.toLowerCase()===value.toLowerCase()&&c!==editing)){notify('That category already exists');return}if(editing){onChange(categories.map(c=>c===editing?value:c));onMoveTasks(tasks.map(t=>t.category===editing?{...t,category:value}:t));notify('Category updated')}else{onChange([...categories,value]);notify('Category created')}setName('');setEditing(null)}
