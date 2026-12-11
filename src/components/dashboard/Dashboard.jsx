@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2, CircleDashed, ListTodo, Plus, Target, CalendarCheck, Check, CalendarDays, Clock3, Pencil, Trash2, SlidersHorizontal } from 'lucide-react'
+import { CheckCircle2, CircleDashed, ListTodo, Plus, Target, CalendarCheck, Check, CalendarDays, Clock3, Pencil, Trash2, SlidersHorizontal } from 'lucide-react'
 export default function Dashboard({tasks,visibleTasks,done,progress,name,onAdd,onToggle,onEdit,onDelete}) {
   const greeting=new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening'
   return <div className="page-stack"><section className="welcome-card"><div><span className="eyebrow">A FRESH START, EVERY DAY</span><h2>{greeting}{name?', '+name:''}.</h2><p>Make space for meaningful progress, one task at a time.</p><button className="button button-primary" onClick={onAdd}><Plus size={16}/> Plan a task</button></div><div className="progress-ring" style={{'--progress':(progress*3.6)+'deg'}}><div><strong>{progress}%</strong><span>complete</span></div></div></section>
