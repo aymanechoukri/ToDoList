@@ -41,9 +41,9 @@ export default function App() {
     if(page==='Upcoming') list=list.filter(t=>t.date>today)
     if(page==='Completed') list=list.filter(t=>t.completed)
     if(query.trim()) { const q=query.trim().toLowerCase(); list=list.filter(t=>(t.title+' '+(t.description||'')+' '+t.category).toLowerCase().includes(q)) }
-    if(status==='Active') list=list.filter(t=>!t.completed)
-    if(status==='Completed') list=list.filter(t=>t.completed)
-    if(priority!=='All') list=list.filter(t=>t.priority===priority)
+    if(['Upcoming','All Tasks','Completed'].includes(page) && status==='Active') list=list.filter(t=>!t.completed)
+    if(['Upcoming','All Tasks','Completed'].includes(page) && status==='Completed') list=list.filter(t=>t.completed)
+    if(['Upcoming','All Tasks','Completed'].includes(page) && priority!=='All') list=list.filter(t=>t.priority===priority)
     list.sort((a,b)=>sort==='priority' ? priorityRank[a.priority]-priorityRank[b.priority] || a.date.localeCompare(b.date) : sort==='created' ? (b.createdAt||'').localeCompare(a.createdAt||'') : a.date.localeCompare(b.date) || (a.time||'99:99').localeCompare(b.time||'99:99') || priorityRank[a.priority]-priorityRank[b.priority])
     return list
   },[tasks,page,day,today,query,status,priority,sort])
