@@ -8,7 +8,7 @@ const dateLabel = (key, options = { weekday:'long', month:'long', day:'numeric' 
 const shiftDate = (key, amount) => { const d = new Date(key+'T12:00:00'); d.setDate(d.getDate()+amount); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-') }
 const priorityRank = { High:0, Medium:1, Low:2 }
 function readSaved() {
-  try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); return { tasks:Array.isArray(saved.tasks)?saved.tasks:[], categories:Array.isArray(saved.categories)?saved.categories:DEFAULT_CATEGORIES, theme:saved.theme==='light'?'light':'dark', settings:{name:'', ...(saved.settings||{})} } }
+  try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dailyflow-v1') || '{}'); return { tasks:Array.isArray(saved.tasks)?saved.tasks:[], categories:Array.isArray(saved.categories)?saved.categories:DEFAULT_CATEGORIES, theme:saved.theme==='light'?'light':'dark', settings:{name:'', ...(saved.settings||{})} } }
   catch { return { tasks:[], categories:DEFAULT_CATEGORIES, theme:'dark', settings:{name:''} } }
 }
 export default function App() {
@@ -72,7 +72,7 @@ export default function App() {
       <header className="topbar"><div className="heading-wrap"><button className="icon-button mobile-only" onClick={()=>setMobile(true)} aria-label="Open menu"><Menu size={19}/></button><div><span className="date-kicker">{dateLabel(today)}</span><h1>{page==='Dashboard'?'Your overview':page}</h1></div></div>
         <div className="top-actions"><label className="search-box"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search tasks..." aria-label="Search tasks"/></label><button className="icon-button desktop-theme" onClick={()=>update({theme:theme==='dark'?'light':'dark'})} aria-label="Toggle theme">{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button><button className="button button-primary" onClick={openNew}><Plus size={17}/><span>New task</span></button></div>
       </header>
-      {page==='Dashboard'&&<Dashboard tasks={todays} done={done} progress={progress} name={settings.name} onAdd={openNew} onToggle={toggleTask} onEdit={editTask} onDelete={deleteTask}/>}
+      {page==='Dashboard'&&<Dashboard tasks={todays} visibleTasks={visible} done={done} progress={progress} name={settings.name} onAdd={openNew} onToggle={toggleTask} onEdit={editTask} onDelete={deleteTask}/>}
       {page==='My Day'&&<div className="page-stack"><div className="date-navigator"><button className="icon-button" onClick={()=>setDay(shiftDate(day,-1))} aria-label="Previous day"><ChevronLeft size={18}/></button><div><b>{dateLabel(day)}</b><small>{day===today?'Today':day<today?'Past day':'Planned day'}</small></div><button className="icon-button" onClick={()=>setDay(shiftDate(day,1))} aria-label="Next day"><ChevronRight size={18}/></button><button className="text-button" onClick={()=>setDay(today)}>Jump to today</button><button className="button button-primary" onClick={openNew}><Plus size={16}/> Add to day</button></div><DaySummary tasks={visible}/><TaskSection tasks={visible} page={page} onAdd={openNew} onToggle={toggleTask} onEdit={editTask} onDelete={deleteTask}/></div>}
       {['Upcoming','All Tasks','Completed'].includes(page)&&<TaskSection tasks={visible} page={page} onAdd={openNew} onToggle={toggleTask} onEdit={editTask} onDelete={deleteTask} filters={{status,setStatus,priority,setPriority,sort,setSort}}/>}
       {page==='Categories'&&<CategoriesPage categories={categories} tasks={tasks} onChange={next=>update({categories:next})} onMoveTasks={nextTasks=>update({tasks:nextTasks})} notify={setToast}/>}
@@ -83,11 +83,11 @@ export default function App() {
     {toast&&<div className="toast" role="status"><CheckCircle2 size={17}/>{toast}</div>}
   </div>
 }
-function Dashboard({tasks,done,progress,name,onAdd,onToggle,onEdit,onDelete}) {
+function Dashboard({tasks,visibleTasks,done,progress,name,onAdd,onToggle,onEdit,onDelete}) {
   const greeting=new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening'
   return <div className="page-stack"><section className="welcome-card"><div><span className="eyebrow">A FRESH START, EVERY DAY</span><h2>{greeting}{name?', '+name:''}.</h2><p>Make space for meaningful progress, one task at a time.</p><button className="button button-primary" onClick={onAdd}><Plus size={16}/> Plan a task</button></div><div className="progress-ring" style={{'--progress':(progress*3.6)+'deg'}}><div><strong>{progress}%</strong><span>complete</span></div></div></section>
     <section className="stats-grid"><Stat icon={ListTodo} label="Total today" value={tasks.length}/><Stat icon={CheckCircle2} label="Completed" value={done}/><Stat icon={CircleDashed} label="Pending" value={tasks.length-done}/><Stat icon={Target} label="Daily progress" value={progress+'%'}/></section>
-    <TaskSection tasks={tasks} page="Today’s tasks" onAdd={onAdd} onToggle={onToggle} onEdit={onEdit} onDelete={onDelete}/></div>
+    <TaskSection tasks={visibleTasks} page="Today’s tasks" onAdd={onAdd} onToggle={onToggle} onEdit={onEdit} onDelete={onDelete}/></div>
 }
 function Stat({icon:Icon,label,value}){return <article className="stat-card"><div className="stat-label">{label}<span><Icon size={17}/></span></div><strong>{value}</strong><small>Based on your tasks today</small></article>}
 function DaySummary({tasks}){const total=tasks.length,done=tasks.filter(t=>t.completed).length,pct=total?Math.round(done/total*100):0;return <div className="day-summary"><div><span className="eyebrow">DAILY PROGRESS</span><b>{done} of {total} completed</b></div><div className="day-progress"><div className="track"><div className="fill" style={{width:pct+'%'}}/></div><strong>{pct}%</strong></div></div>}
