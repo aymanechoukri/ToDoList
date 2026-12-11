@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Dashboard, { DaySummary, TaskSection } from './components/dashboard/Dashboard.jsx'
 import TaskModal from './components/tasks/TaskModal.jsx'
 import { CategoriesPage, SettingsPage } from './pages/Preferences.jsx'
-import { LayoutDashboard, Sun, CalendarRange, ListTodo, CheckCircle2, Tags, Settings, Search, Plus, Moon, Menu, X, ChevronLeft, ChevronRight, Pencil, Trash2, Clock3, Target, Check, CalendarCheck, Sparkles, SlidersHorizontal, ArrowUpDown, CircleDashed, CalendarDays } from 'lucide-react'
+import { LayoutDashboard, Sun, CalendarRange, ListTodo, CheckCircle2, Tags, Settings, Search, Plus, Moon, Menu, X, ChevronLeft, ChevronRight, Target, Sparkles } from 'lucide-react'
 
 const STORAGE_KEY = 'dailyflow-v2'
 const DEFAULT_CATEGORIES = ['Work', 'Study', 'Personal', 'Projects', 'Other']
